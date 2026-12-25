@@ -26,6 +26,11 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1240px;margin:auto;padding:
 @keyframes flash{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,61,113,.7)}50%{opacity:.35;box-shadow:0 0 14px 4px rgba(255,61,113,.45)}}
 @media(prefers-reduced-motion:reduce){.flash{animation:none}}
 @media(max-width:900px){.newhubs{grid-template-columns:1fr}}
+.subflash{width:min(440px,calc(100vw - 28px));padding:30px 24px 22px;border:2px solid #ff3d71;border-radius:24px;background:linear-gradient(160deg,var(--panel2),var(--panel));color:var(--text);text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.subflash::backdrop{background:rgba(3,6,14,.75);backdrop-filter:blur(4px)}
+.subflash h2{margin:14px 0 8px;font-size:23px;line-height:1.3}.subflash p{margin:0 0 20px;color:var(--muted)}
+.subflash .flash{margin:0}.subbtn{display:block;padding:14px;border-radius:14px;background:#e60023;color:#fff;font-weight:850}
+.sublater{margin-top:10px;background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body data-theme="dark">
@@ -70,11 +75,22 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1240px;margin:auto;padding:
 <section class="callout"><h3>Suggested learning journey</h3><p>Start with Python and TypeScript → understand ML, deep learning and LLM foundations → build RAG knowledge applications → connect tools and services with MCP → design agentic workflows → reinforce everything with the 100-project workshop. Jump directly into any track that matches your current goal.</p></section>
 <footer class="footer"><span>© <span id="year"></span> AI World Learning Hub · Srini Pusuluri</span><span>Learn with curiosity. Build with purpose. Share knowledge.</span></footer>
 </div>
+<dialog class="subflash" id="subFlash" aria-labelledby="subTitle">
+  <span class="flash">PLEASE SUBSCRIBE</span>
+  <h2 id="subTitle">Subscribe to AI &amp; Quantum Simplified on YouTube ❤️</h2>
+  <p>Earnings from this channel go to non-profits in India. Your subscription helps.</p>
+  <a class="subbtn" href="https://www.youtube.com/@AIQuantumSimplified?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube</a>
+  <form method="dialog"><button class="sublater">Maybe later</button></form>
+</dialog>
 <script>
 const body=document.body, themes=['dark','light','forest'];let themeIndex=0;
 document.getElementById('themeBtn').addEventListener('click',()=>{themeIndex=(themeIndex+1)%themes.length;body.dataset.theme=themes[themeIndex];document.getElementById('themeBtn').textContent='◐ '+themes[themeIndex][0].toUpperCase()+themes[themeIndex].slice(1)+' theme';});
 const search=document.getElementById('search'),cards=[...document.querySelectorAll('.course')],noResults=document.getElementById('noResults');
 search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.classList.toggle('hidden',!match);if(match)shown++;});noResults.classList.toggle('hidden',shown!==0);});
 document.getElementById('year').textContent=new Date().getFullYear();
+const subFlash=document.getElementById('subFlash');let seen=false;
+try{seen=sessionStorage.getItem('subFlashSeen')==='1';}catch(e){}
+if(!seen&&subFlash.showModal){subFlash.showModal();try{sessionStorage.setItem('subFlashSeen','1');}catch(e){}}
+subFlash.querySelector('.subbtn').addEventListener('click',()=>subFlash.close());
 </script>
 </body></html>
